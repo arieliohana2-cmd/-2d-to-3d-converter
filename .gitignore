@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D to 3D Image Converter</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+    .container { display: flex; justify-content: space-around; margin-top: 20px; }
+    .box { border: 1px solid #ccc; padding: 20px; width: 40%; }
+    img { max-width: 100%; }
+    button { margin-top: 10px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h1>2D to 3D Image Converter</h1>
+  <div class="container">
+    <div class="box">
+      <h3>Upload 2D Image</h3>
+      <input type="file" id="upload" accept="image/*">
+      <div id="preview"></div>
+      <button onclick="convert()">Convert to 3D</button>
+    </div>
+    <div class="box">
+      <h3>3D Model Output</h3>
+      <div id="output">Click "Convert to 3D" to generate model</div>
+    </div>
+  </div>
+
+  <script>
+    const upload = document.getElementById('upload');
+    const preview = document.getElementById('preview');
+    upload.onchange = () => {
+      const file = upload.files[0];
+      if (file) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        preview.innerHTML = '';
+        preview.appendChild(img);
+      }
+    }
+
+    function convert() {
+      document.getElementById('output').innerText = 
+        "⚠️ כאן אפשר להכניס קוד שממיר באמת ל-3D (כרגע זה רק הדגמה).";
+    }
+  </script>
+</body>
+</html>
